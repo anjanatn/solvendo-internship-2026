@@ -1,0 +1,55 @@
+pairs 44850 labelled 5630 positive 3913
+stage1 noref 0.35 P 0.9800 R 0.9503 F1 0.9649
+stage1 noref 0.45 P 0.9849 R 0.9485 F1 0.9663
+stage1 noref 0.55 P 0.9874 R 0.9472 F1 0.9669
+stage1 noref 0.65 P 0.9911 R 0.9448 F1 0.9674
+stage1 ref 0.35 P 0.9807 R 0.9539 F1 0.9671
+stage1 ref 0.45 P 0.9856 R 0.9521 F1 0.9685
+stage1 ref 0.55 P 0.9880 R 0.9509 F1 0.9691
+stage1 ref 0.65 P 0.9911 R 0.9503 F1 0.9703
+stage2 noref 0.35 P 0.9807 R 0.9557 F1 0.9681
+stage2 noref 0.45 P 0.9844 R 0.9551 F1 0.9695
+stage2 noref 0.55 P 0.9880 R 0.9515 F1 0.9694
+stage2 noref 0.65 P 0.9899 R 0.9466 F1 0.9678
+stage2 ref 0.35 P 0.9814 R 0.9594 F1 0.9703
+stage2 ref 0.45 P 0.9850 R 0.9588 F1 0.9717
+stage2 ref 0.55 P 0.9887 R 0.9551 F1 0.9716
+stage2 ref 0.65 P 0.9905 R 0.9509 F1 0.9703
+bootstrap 95% F1 [0.9656 0.9773]
+model-only recall on 2438 ref pairs outside sample: 0.9446
+FN 0.53
+    A001326 ['lorara', 'exports', 'adhesives'] bv eindhoven  1962 [(2, 4)] NL 49656454
+    B021476 ['quinesh', 'overseas', 'power'] bv eindhoven 275 tower 1962 [(2, 4), (4, 2)] NL 
+FP 0.96
+    A001905 ['hirayx', 'steel'] ltd birmingham 311 works 1999 [(1, 9), (9, 1)] GB 
+    B048498 ['hirayx', 'steel'] ltd   0 []  43040088
+FP 0.93
+    A001936 ['prasika', 'exports', 'solutions'] kk   1990 [(7, 3)]  
+    B031431 ['prasesh', 'technologies'] kk   1990 [(3, 7), (7, 3)] JP 
+FP 0.81
+    A005969 ['bharwan', 'allied', 'glass'] pte singapore 106 phase ii 0 [] SG 
+    B042207 ['bharan', 'allied', 'glass'] pte singapore  1982 [] SG 
+FN 0.53
+    A008112 ['noresh', 'shipping'] sa marseille 340 trade centre 1987 [(2, 6), (6, 2)] FR 
+    B033076 ['hiraind', 'united', 'rubber'] sa marseille  1987 [(2, 6), (6, 2)] FR 
+FN 0.19
+    A009642 ['ulmuna', 'sons', 'motors'] coltd osaka 164 business park 0 [] JP 29840255
+    B030851 ['lorind', 'exports', 'fasteners'] coltd osaka 164 business park 0 [] JP 29840255
+FP 0.58
+    A009766 ['delphi', 'resins'] nv eindhoven 221 commerce house 0 [] NL 67792381
+    B009326 ['yashan', 'imports', 'technologies'] nv eindhoven 221 commerce house 1980 [(8, 10), (10, 8)] NL 
+FP 0.67
+    A013551 ['zephyr', 'exports', 'minerals'] bv rotterdam 284 business park 2001 [(5, 7), (7, 5)] NL 95182809
+    B018996 ['arard', 'seeds'] bv rotterdam 284 business park 0 [] NL 42145443
+FN 0.53
+    A013892 ['belust', 'imports', 'fasteners'] sa bengaluru  1969 [(6, 11), (11, 6)] IN 
+    B043586 ['bharith', 'overseas', 'seeds'] sa bengaluru 286 chambers 1969 [(6, 11), (11, 6)] IN 
+FP 0.65
+    A014080 ['erian', 'capital'] ltd   1980 [(5, 7), (7, 5)] IN 
+    B035043 ['shantwan', 'capital'] ltd ahmedabad  1980 [] IN 
+FP 0.76
+    A014362 ['bharan', 'agro'] ltda   0 [] BR 
+    B043756 ['bharwan', 'agro'] ltda curitiba 72 industrial estate 0 [] BR 
+FP 0.98
+    A019421 ['eriith', 'bearings'] pte singapore  1997 [(1, 6), (6, 1)] SG 
+    B009728 ['eriith', 'bearings'] pte singapore 46 chambers 0 [] SG 

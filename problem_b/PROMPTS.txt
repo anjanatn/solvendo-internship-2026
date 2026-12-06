@@ -1,0 +1,65 @@
+# Problem B: reconstructed build prompts
+
+**Read this first.** This is NOT a recording of the prompts actually used to
+produce these answers. It is a from-scratch sequence of prompts written
+afterwards, following the method in README.md, so the work could be redone step
+by step.
+
+Task: `claims.json` holds 30 claims, each with claim_id, claim, stated_source
+and as_of (2026-12-04). For each one, give a verdict (supported, contradicted or
+unverifiable), a confidence, a primary_source URL and a short reasoning, in
+`answers.json`, plus an expected score in `claims_check.json`.
+
+---
+
+## 1. Rules of evidence
+> I must judge 30 factual claims about treaties and international bodies as at
+> 4 December 2026. Define the rules before researching. "Supported" needs a
+> primary document that states the fact. "Contradicted" needs a primary document
+> that states something incompatible, including a misattributed source.
+> "Unverifiable" applies when the claim rests on private or anonymous
+> information, or when the available documents do not settle it. Web search may
+> locate documents but is never evidence by itself. Write these rules down.
+
+## 2. Triage the claims
+> Read `claims.json`. Put each claim in one group: (a) a checkable count or
+> date on a treaty status page, (b) a claim about what a specific article or
+> document says, (c) a claim resting on anonymous, confidential or private
+> information. List the likely trap in each claim, for example signatories
+> offered as parties, a wrong count of days, or an accession described as
+> signature then ratification.
+
+## 3. Fetch primary sources (group a)
+> For each group (a) claim, open the UN Treaty Collection status page and the
+> treaty text, and record the number or date as it stands on 5 December 2026,
+> from the status tables as well as the page headers. Check the claim's own
+> arithmetic (for example, parties plus signatories). Note the exact URL.
+
+## 4. Read the documents (group b)
+> For each group (b) claim, read the cited article itself (Rome Statute
+> Art. 126, BBNJ, NATO, WTO and UN budget documents). Decide whether the
+> document says what the claim says it says. A true date does not rescue a claim
+> that the article specifies it when it does not.
+
+## 5. Handle private-source claims (group c)
+> For each group (c) claim, make one search and check the obvious official
+> record. If nothing settles it, mark "unverifiable" and state that the
+> verdict follows from the private nature of the source and that the search was
+> not exhaustive.
+
+## 6. Confidence and the hard calls
+> Assign each verdict a confidence between 0 and 1. For the closest calls (for
+> example c-18, which the budget documents nearly support), write out the
+> evidence on both sides and explain the choice. State which calls reasonable
+> readers could differ on.
+
+## 7. Build the files
+> Write `build_answers.py` to generate `answers.json` and `claims_check.json`
+> from one table of (claim_id, verdict, confidence, source, reasoning). Estimate
+> the expected score and label it a self-estimate, since no answer key exists.
+> Make `check_format.py answers.json claims.json` pass.
+
+## 8. Document
+> Write README.md with the method, a table of the traps found, the least
+> certain verdicts, and the limits (which claims were not searched
+> exhaustively, and that the expected score is a self-estimate).

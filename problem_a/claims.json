@@ -1,0 +1,6 @@
+{
+  "expected_precision": 0.985,
+  "expected_recall": 0.953,
+  "expected_f1": 0.969,
+  "how_you_measured": "5-fold out-of-fold scoring on the 2,500 sample_key rows of file A (folds split by A row, so a row is never scored by a model trained on its own labels), counting every true pair that candidate generation dropped as a miss. Extra training labels came from candidate pairs where both rows carry a registry_ref (digit equality); registry_ref is never a model feature. That gave P 0.989, R 0.955, F1 0.972, with a bootstrap 95% interval over A rows of about 0.966-0.977; without using registry_ref at decision time F1 was 0.969. The claim is set slightly below the measured value because features, filters, model size and threshold were all chosen while looking at this same sample, the second-stage model has a slight cross-fold leak through first-stage scores, and the hidden files are different data from the same (assumed) generator. A sample of file A rows cannot show how the method behaves if the hidden files have a different mix of noise."
+}

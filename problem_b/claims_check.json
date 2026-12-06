@@ -1,0 +1,5 @@
+{
+ "expected_correct": 28,
+ "expected_brier": 0.09,
+ "how_you_measured": "No answer key exists, so this is a self-estimate. Treating each stated confidence as the true probability of being right gives about 28.6 correct and a Brier score of about 0.074; I claim slightly worse on both because my errors may be correlated (for example if the marker reads attribution claims such as c-09, or the budget-post evidence on c-18, differently from me). Supported and contradicted verdicts rest on official pages and documents downloaded on 5 December 2026 (UN Treaty Collection status shown as at 5 December 2026, treaty texts, NATO, WTO, UN budget documents). Unverifiable verdicts mean I found no public document that settles the claim; for claims about private or closed matters that follows from what is claimed rather than from an exhaustive search."
+}

@@ -1,0 +1,103 @@
+# Problem A: reconstructed build prompts
+
+**Read this first.** This is NOT a recording of the prompts actually used to build
+this solution. It is a from-scratch sequence of prompts written afterwards. It
+follows the design in README.md and the file layout, so someone could rebuild the
+solution step by step. Each prompt gives the goal, the inputs and the check that
+shows it is done.
+
+Inputs: `register_a.csv`, `register_b.csv` (columns: record_id, name,
+jurisdiction, city, address_line, incorporated, registry_ref) and
+`sample_key.csv` (labels for 2,500 A rows).
+Output: `matches.csv`, with no header, one `A######,B######` pair per line.
+
+---
+
+## 1. Understand the task and the data
+> I have two company registers, A and B, with 50,000 rows each. Columns are
+> record_id, name, jurisdiction, city, address_line, incorporated, registry_ref.
+> `sample_key.csv` gives the true B match (or blank) for 2,500 A rows. Profile
+> the data. Show the missing-value rate per column, the date formats in use,
+> how the same company's name differs between A and B (legal-form variants,
+> abbreviations, typos), and any rows where city and address look swapped.
+> Do not write the matcher yet.
+
+Done when: you have a list of the noise types found in the data.
+
+## 2. Project constraints
+> Write the constraints into SETUP.md. The runtime must use only the Python 3
+> standard library, run single-threaded on Linux via
+> `./run.sh a.csv b.csv matches.csv`, use no network, and stay near 1 GB of
+> memory. Training-only code may use numpy and scikit-learn, but it must live in
+> `train/` and export a plain-Python model. Create `run.sh` to pin one core
+> with taskset where available.
+
+## 3. Normalisation
+> Write `reconciler/normalize.py`. Lower-case the names and strip punctuation.
+> Detect the legal form on the space-free name so that "C oLtd" and "A.G."
+> still work, and return (tokens, legal_form_class). Expand abbreviations such
+> as intl, bros, inds and mfg. Drop connectors such as "and" and "co". Parse
+> dates, keeping every reading of an ambiguous date like 02/03/1955 as a set of
+> (month, day) options. Fix swapped city/address columns. Expand shortened
+> cities (e.g. "SIN") from the full names seen in the same files, with no
+> hard-coded city list. Fill a missing country from the city. Return a Record
+> with precomputed tokens, body, bigrams and letter multiset.
+
+Done when: spot checks on 20 rows from each noise type normalise to equal
+records.
+
+## 4. Candidate generation (blocking)
+> Write `reconciler/blocking.py`. Only compare rows that share a key. Keys: the
+> full normalised name, the first word, the address, the date, and the first
+> word with one letter deleted. Cap block sizes so the candidate set stays under
+> about 100k pairs. Report recall: the share of the sample_key true pairs that
+> appear among the candidates.
+
+Done when: candidate recall is above 0.97 and the pair count is small enough for
+Python.
+
+## 5. Contradiction filter and features
+> Write `reconciler/features.py`. First, drop a pair outright if it disagrees on
+> year, legal form, city or country, after checking with `train/conflicts.py`
+> how many true pairs that would lose (it was 9 of 4,087). Then build a numeric
+> feature vector per surviving pair: a fast Levenshtein, token overlap, bigram
+> overlap, address-number match, date compatibility, and name-frequency
+> weighting. Add a `context` function that gives each pair's score relative to
+> the other candidates for the same A and B rows.
+
+## 6. Training
+> Write `train/train.py`. Label every candidate of the 2,500 sample rows from
+> sample_key. Outside the sample, label candidate pairs where both rows carry a
+> registry_ref by digit equality. Never use registry_ref as a feature. Train
+> two HistGradientBoostingClassifier models: the first on pair features, the
+> second on those features plus the context features. Use 5-fold evaluation with
+> folds split by A row so a row is never scored by a model trained on its own
+> labels. Tune the decision threshold on the out-of-fold F1. Log everything to
+> `train/train_log.txt`. Export both models as plain-Python nested if/else
+> functions into `reconciler/model.py`.
+
+Done when: out-of-fold F1 is about 0.97 and `model.py` runs without sklearn.
+
+## 7. Pipeline and the registry_ref rule
+> Write `reconciler/pipeline.py` and `reconcile.py`. `build` loads, normalises,
+> blocks, filters and builds the features. `decide` applies the threshold and
+> picks the best one-to-one assignment. Add the registry_ref rule. Equal digits
+> mean a match and two different refs mean a non-match, but trust it only if
+> equal-digit pairs also agree on country and legal form; otherwise ignore the
+> column. Add an early exit in tree scoring for pairs that cannot recover. Log
+> timing to stderr and write the CSV with no header.
+
+## 8. Speed
+> The full run takes 80 s and should be under 30 s on one core. Profile it. Add
+> caching of repeated date strings, a faster edit distance, and reject
+> contradictory pairs before comparing them. After each change check that F1 has
+> not dropped by more than 0.002. Record what you tried and dropped in README.md.
+
+## 9. Validation and docs
+> Write `check_format.py` and `score_sample.py`. The checker must enforce no
+> header, exactly two columns, valid A/B ids and no duplicate pairs.
+> `score_sample.py` should print a warning that it is in-sample. Write
+> README.md with the method, the registry_ref caveat, the out-of-fold table, what
+> the model misses, what changed along the way, and how to retrain. Write
+> `claims.json` with the expected precision, recall and F1, and how they were
+> measured.
